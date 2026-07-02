@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
-import LoginModal from '@/components/LoginModal'
+import LoginModal from './LoginModal'
 
 export default function Navigation() {
   const [isOpen, setIsOpen] = useState(false)
