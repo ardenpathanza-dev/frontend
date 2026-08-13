@@ -1,6 +1,6 @@
 import { Prompt } from "next/font/google";
-import "./globals.css";
-import Navbar from "@/components/Navigation"
+import "../globals.css";
+import Navbar from "../../components/Navigation"
 
 const prompt = Prompt({
   subsets: ["thai", "latin"],
@@ -20,7 +20,6 @@ export default function RootLayout({ children }) {
       className={`${prompt.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <Navbar />
         {children}
       </body>
     </html>

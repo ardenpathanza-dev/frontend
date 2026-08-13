@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
-import LoginModal from '@/components/LoginModal'
+import LoginModal from './LoginModal'
 
 export default function Navigation() {
   const [isOpen, setIsOpen] = useState(false)
@@ -22,10 +22,10 @@ export default function Navigation() {
   }, [])
  
   const menuItems = [
-    { name: 'หน้าแรก', href: '/' },
-    { name: 'เกี่ยวกับเรา', href: '/about' },
-    { name: 'บริการของเรา', href: '/service' },
-    { name: 'ติดต่อเรา', href: '/contact' },
+    { name: 'หน้าแรกและหน้าสุดท้าย', href: '/' },
+    { name: 'เกี่ยวกับเราทำไม', href: '/about' },
+    { name: 'บริการของเราไม่มี', href: '/service' },
+    { name: 'ติดต่อเราเพื่ออะไร', href: '/contact' },
   ]
 
   // 🛠️ กำหนดตัวแปรสำหรับควบคุมสีข้อความ เพื่อไม่ให้โค้ดยาวเกินไป
@@ -37,7 +37,7 @@ export default function Navigation() {
       <nav
         className={`fixed top-0 w-full z-50 transition-all duration-300 ${
           isScrolled
-            ? 'bg-white/80 backdrop-blur-lg border-gray-100 shadow-md py-0'
+            ? 'bg-gray-800/90 backdrop-blur-lg border-gray-700 shadow-md py-0'
             : 'bg-transparent py-2'
         }`}
       >

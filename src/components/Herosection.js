@@ -2,7 +2,7 @@ import Link from 'next/link'
 
 export default function Herosection() {
   return (
-    <section className="relative overflow-hidden bg-gradient-to-br from-blue-600 via-indigo-700 to-purple-800">
+    <section className="relative overflow-hidden bg-gradient-to-br from-purple-700 via-purple-800 to-indigo-900">
       {/* Background Effect */}
       <div className="absolute inset-0 bg-black/20"></div>
 
@@ -18,7 +18,7 @@ export default function Herosection() {
             <h1 className="mt-6 text-4xl font-extrabold leading-tight text-white md:text-6xl">
               สร้างอนาคตด้วย
               <span className="block text-yellow-300">
-                เทคโนโลยีและนวัตกรรม
+                เทคโนโลยี67
               </span>
             </h1>
 
