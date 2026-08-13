@@ -20,7 +20,7 @@ export default function RootLayout({ children }) {
       className={`${prompt.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        {children}
+        <Navbar>{children}</Navbar>
       </body>
     </html>
   );

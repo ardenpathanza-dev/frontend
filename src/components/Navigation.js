@@ -11,158 +11,370 @@ export default function Navigation() {
 
   useEffect(() => {
     const handleScroll = () => {
-      if (window.scrollY > 20) {
-        setIsScrolled(true)
-      } else {
-        setIsScrolled(false)
-      }
+      setIsScrolled(window.scrollY > 20)
     }
+
     window.addEventListener('scroll', handleScroll)
+
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
- 
-  const menuItems = [
-    { name: 'หน้าแรกและหน้าสุดท้าย', href: '/' },
-    { name: 'เกี่ยวกับเราทำไม', href: '/about' },
-    { name: 'บริการของเราไม่มี', href: '/service' },
-    { name: 'ติดต่อเราเพื่ออะไร', href: '/contact' },
-  ]
 
-  // 🛠️ กำหนดตัวแปรสำหรับควบคุมสีข้อความ เพื่อไม่ให้โค้ดยาวเกินไป
-  const textColor = isScrolled ? 'text-gray-900' : 'text-white'
-  const hoverBgColor = isScrolled ? 'hover:bg-gray-100' : 'hover:bg-white/20'
+  const menuItems = [
+    { name: 'หน้าแรก', href: '/' },
+    { name: 'เกี่ยวกับอบูเซฟ', href: '/about' },
+    { name: 'ทริปภูเขา', href: '/service' },
+    { name: 'สถานที่ท่องเที่ยว', href: '/places' },
+    { name: 'ติดต่อเรา', href: '/contact' },
+  ]
 
   return (
     <>
+      {/* ================= NAVIGATION ================= */}
       <nav
-        className={`fixed top-0 w-full z-50 transition-all duration-300 ${
+        className={`fixed top-0 left-0 w-full z-50 transition-all duration-500 ${
           isScrolled
-            ? 'bg-gray-800/90 backdrop-blur-lg border-gray-700 shadow-md py-0'
-            : 'bg-transparent py-2'
+            ? 'bg-slate-950/90 backdrop-blur-xl shadow-lg border-b border-white/10'
+            : 'bg-gradient-to-b from-black/50 to-transparent'
         }`}
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+
           <div className="flex h-20 items-center justify-between">
-           
-            {/* Logo Section */}
+
+            {/* ================= LOGO ================= */}
             <Link
               href="/"
               className="flex items-center gap-3 group"
             >
-              <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-tr from-blue-600 to-indigo-500 text-white font-bold text-lg shadow-lg shadow-indigo-500/30 transition-transform group-hover:scale-105">
-                M
+
+              {/* Mountain Logo */}
+              <div
+                className="
+                  relative
+                  flex
+                  h-12
+                  w-12
+                  items-center
+                  justify-center
+                  overflow-hidden
+                  rounded-2xl
+                  bg-gradient-to-br
+                  from-sky-400
+                  to-emerald-600
+                  shadow-lg
+                  shadow-emerald-900/30
+                  transition-all
+                  duration-300
+                  group-hover:scale-105
+                "
+              >
+
+                {/* Mountain */}
+                <svg
+                  viewBox="0 0 64 64"
+                  className="h-9 w-9 text-white"
+                  fill="currentColor"
+                >
+                  <path d="M5 52L23 25L34 39L42 28L59 52H5Z" />
+                  <path
+                    d="M23 25L28 32L23 38L19 32L23 25Z"
+                    className="opacity-60"
+                  />
+                </svg>
+
               </div>
 
+              {/* Brand */}
               <div className="flex flex-col">
-                {/* 🛠️ เปลี่ยนสีข้อความโลโก้ตาม isScrolled */}
-                <h1 className={`text-xl font-extrabold tracking-tight transition-colors duration-300 ${textColor}`}>
-                  NextShop
+
+                <h1
+                  className={`text-xl font-extrabold tracking-tight transition-colors duration-300 ${
+                    isScrolled
+                      ? 'text-white'
+                      : 'text-white'
+                  }`}
+                >
+                  อบูเซฟ
                 </h1>
-                <p className={`text-[11px] font-medium uppercase tracking-wider transition-colors duration-300 ${isScrolled ? 'text-gray-500' : 'text-gray-300'}`}>
-                  E-Commerce
+
+                <p
+                  className={`text-[10px] font-semibold tracking-[0.25em] transition-colors duration-300 ${
+                    isScrolled
+                      ? 'text-sky-300'
+                      : 'text-white/80'
+                  }`}
+                >
+                  MOUNTAIN GUIDE
                 </p>
+
               </div>
+
             </Link>
 
-            {/* Right Section: Menu, Cart, Login, Mobile Toggle */}
+            {/* ================= RIGHT ================= */}
             <div className="flex items-center gap-2 md:gap-4">
-             
-              {/* Desktop Menu Items */}
-              <div className="hidden md:flex items-center gap-1 mr-4">
+
+              {/* Desktop Menu */}
+              <div className="hidden md:flex items-center gap-1">
+
                 {menuItems.map((item) => (
                   <Link
                     key={item.name}
                     href={item.href}
-                    // 🛠️ เปลี่ยนสีข้อความเมนู และเอฟเฟกต์ตอน hover
-                    className={`px-4 py-2 text-sm font-medium rounded-full transition-all duration-300 text-gray-300 ${hoverBgColor}`}
+                    className="
+                      px-4
+                      py-2.5
+                      text-sm
+                      font-medium
+                      text-white
+                      rounded-full
+                      transition-all
+                      duration-300
+                      hover:bg-white/15
+                      hover:text-sky-200
+                    "
                   >
                     {item.name}
                   </Link>
                 ))}
+
               </div>
 
-              {/* Cart Button */}
-              <Link
-                href="/cart"
-                // 🛠️ เปลี่ยนสีไอคอนตะกร้า และเอฟเฟกต์ตอน hover
-                className={`relative p-2.5 rounded-full transition-all duration-300 ${textColor} ${hoverBgColor}`}
-              >
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-6 h-6">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 00-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 00-16.536-1.84M7.5 14.25L5.106 5.272M6 20.25a.75.75 0 11-1.5 0 .75.75 0 011.5 0zm12.75 0a.75.75 0 11-1.5 0 .75.75 0 011.5 0z" />
-                </svg>
-                <span className="absolute top-1.5 right-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-indigo-600 text-[10px] font-bold text-white ring-2 ring-white shadow-sm">
-                  3
-                </span>
-              </Link>
+              {/* ================= BOOKING BUTTON ================= */}
+              <div className="hidden md:block ml-2">
 
-              {/* Login Button (Desktop) */}
+                <Link
+                  href="/contact"
+                  className="
+                    inline-flex
+                    items-center
+                    gap-2
+                    rounded-full
+                    bg-gradient-to-r
+                    from-sky-500
+                    to-emerald-500
+                    px-6
+                    py-2.5
+                    text-sm
+                    font-bold
+                    text-white
+                    shadow-lg
+                    shadow-emerald-900/30
+                    transition-all
+                    duration-300
+                    hover:-translate-y-0.5
+                    hover:shadow-xl
+                  "
+                >
+
+                  {/* Compass Icon */}
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    strokeWidth={1.8}
+                    stroke="currentColor"
+                    className="h-5 w-5"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      d="M12 21a9 9 0 100-18 9 9 0 000 18z"
+                    />
+
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      d="M15.5 8.5l-2.25 4.75L8.5 15.5l2.25-4.75L15.5 8.5z"
+                    />
+                  </svg>
+
+                  จองทริป
+
+                </Link>
+
+              </div>
+
+              {/* ================= LOGIN ================= */}
               <div className="hidden md:block">
+
                 <button
                   onClick={() => setIsLoginModalOpen(true)}
-                  // 🛠️ สลับสีปุ่ม Login ให้ตรงข้ามกับพื้นหลังเสมอ
-                  className={`inline-flex items-center justify-center rounded-full px-6 py-2.5 text-sm font-medium transition-all duration-300 ${
-                    isScrolled
-                      ? 'bg-gray-900 text-white hover:bg-gray-800 shadow-md'
-                      : 'bg-white text-gray-900 hover:bg-gray-100 shadow-sm'
-                  }`}
+                  className="
+                    rounded-full
+                    border
+                    border-white/30
+                    bg-white/10
+                    backdrop-blur-md
+                    px-5
+                    py-2.5
+                    text-sm
+                    font-medium
+                    text-white
+                    transition-all
+                    duration-300
+                    hover:bg-white/20
+                  "
                 >
                   เข้าสู่ระบบ
                 </button>
+
               </div>
 
-              {/* Mobile Menu Button */}
+              {/* ================= MOBILE BUTTON ================= */}
               <button
                 onClick={() => setIsOpen(!isOpen)}
-                // 🛠️ เปลี่ยนสีไอคอนแฮมเบอร์เกอร์บนมือถือ
-                className={`md:hidden rounded-full p-2.5 transition-all duration-300 ${textColor} ${hoverBgColor}`}
+                className="
+                  md:hidden
+                  rounded-full
+                  p-3
+                  text-white
+                  transition-all
+                  hover:bg-white/15
+                "
+                aria-label="เปิดเมนู"
               >
+
                 <div className="space-y-1.5">
-                  <span className={`block h-0.5 w-5 bg-current transition-all duration-300 ${isOpen ? 'translate-y-2 rotate-45' : ''}`} />
-                  <span className={`block h-0.5 w-5 bg-current transition-all duration-300 ${isOpen ? 'opacity-0' : ''}`} />
-                  <span className={`block h-0.5 w-5 bg-current transition-all duration-300 ${isOpen ? '-translate-y-2 -rotate-45' : ''}`} />
+
+                  <span
+                    className={`block h-0.5 w-6 bg-current transition-all duration-300 ${
+                      isOpen
+                        ? 'translate-y-2 rotate-45'
+                        : ''
+                    }`}
+                  />
+
+                  <span
+                    className={`block h-0.5 w-6 bg-current transition-all duration-300 ${
+                      isOpen
+                        ? 'opacity-0'
+                        : ''
+                    }`}
+                  />
+
+                  <span
+                    className={`block h-0.5 w-6 bg-current transition-all duration-300 ${
+                      isOpen
+                        ? '-translate-y-2 -rotate-45'
+                        : ''
+                    }`}
+                  />
+
                 </div>
+
               </button>
+
             </div>
+
           </div>
 
-          {/* Mobile Menu Dropdown (ยังคงเป็นสีขาวเหมือนเดิมเพื่อให้อ่านง่ายบนมือถือ) */}
+          {/* ================= MOBILE MENU ================= */}
           <div
-            className={`md:hidden transition-all duration-300 ease-in-out origin-top ${
-              isOpen ? 'opacity-100 scale-y-100 mb-4' : 'opacity-0 scale-y-0 h-0'
+            className={`md:hidden overflow-hidden transition-all duration-300 ${
+              isOpen
+                ? 'max-h-[600px] opacity-100 pb-4'
+                : 'max-h-0 opacity-0'
             }`}
           >
-            <div className="flex flex-col gap-1 p-4 bg-white border border-gray-100 rounded-2xl shadow-xl shadow-gray-200/50">
+
+            <div
+              className="
+                rounded-2xl
+                border
+                border-white/10
+                bg-slate-950/95
+                p-4
+                shadow-2xl
+                backdrop-blur-xl
+              "
+            >
+
               {menuItems.map((item) => (
                 <Link
                   key={item.name}
                   href={item.href}
                   onClick={() => setIsOpen(false)}
-                  className="px-4 py-3 text-sm font-medium text-gray-600 rounded-xl transition-all duration-200 hover:bg-gray-50 hover:text-indigo-600"
+                  className="
+                    block
+                    rounded-xl
+                    px-4
+                    py-3
+                    text-sm
+                    font-medium
+                    text-white/80
+                    transition-all
+                    hover:bg-white/10
+                    hover:text-sky-300
+                  "
                 >
                   {item.name}
                 </Link>
               ))}
-             
-              <div className="h-px bg-gray-100 my-2 w-full"></div>
-             
+
+              <div className="my-3 h-px bg-white/10" />
+
+              {/* Mobile Booking */}
+              <Link
+                href="/contact"
+                onClick={() => setIsOpen(false)}
+                className="
+                  block
+                  w-full
+                  rounded-xl
+                  bg-gradient-to-r
+                  from-sky-500
+                  to-emerald-500
+                  px-4
+                  py-3
+                  text-center
+                  text-sm
+                  font-bold
+                  text-white
+                  shadow-lg
+                "
+              >
+                🧭 จองทริปภูเขา
+              </Link>
+
+              {/* Mobile Login */}
               <button
                 onClick={() => {
                   setIsOpen(false)
                   setIsLoginModalOpen(true)
                 }}
-                className="mt-1 w-full rounded-xl bg-gray-900 px-4 py-3 text-center text-sm font-medium text-white shadow-md transition-all hover:bg-gray-800"
+                className="
+                  mt-2
+                  w-full
+                  rounded-xl
+                  border
+                  border-white/10
+                  bg-white/10
+                  px-4
+                  py-3
+                  text-sm
+                  font-medium
+                  text-white
+                  transition-all
+                  hover:bg-white/20
+                "
               >
                 เข้าสู่ระบบ
               </button>
+
             </div>
+
           </div>
+
         </div>
       </nav>
 
-    <LoginModal
+      {/* ================= LOGIN MODAL ================= */}
+      <LoginModal
         isOpen={isLoginModalOpen}
         onClose={() => setIsLoginModalOpen(false)}
-    />
+      />
+
     </>
   )
 }
